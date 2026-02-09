@@ -732,7 +732,7 @@ def reserve(rail_type="SRT", debug=False):
                         f"\nException: {ex}\nType: {type(ex)}\nArgs: {ex.args}\nMessage: {msg}"
                     )
                 rail = login(rail_type, debug=debug)
-                if not rail.is_login and not _handle_error(ex):
+                if not getattr(rail, 'is_login', getattr(rail, 'logined', False)) and not _handle_error(ex):
                     return
             elif not any(
                 err in msg
@@ -751,7 +751,7 @@ def reserve(rail_type="SRT", debug=False):
             msg = ex.msg
             if "Need to Login" in msg:
                 rail = login(rail_type, debug=debug)
-                if not rail.is_login and not _handle_error(ex):
+                if not getattr(rail, 'is_login', getattr(rail, 'logined', False)) and not _handle_error(ex):
                     return
             elif not any(
                 err in msg
